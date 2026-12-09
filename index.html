@@ -4,172 +4,406 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Emmeeverse — Creative Work for Your Brand</title>
-<meta name="description" content="Video, music, websites and small apps built by Young Emmeebillz at Emmeeverse in Lagos." />
+<meta name="description" content="Video, music, websites, apps and AI visuals for brands and artists. Emmeeverse by Young Emmeebillz, Lagos." />
 <meta property="og:title" content="Emmeeverse — Creative Work for Your Brand" />
-<meta property="og:description" content="Video, music, websites and small apps built by Young Emmeebillz at Emmeeverse in Lagos." />
+<meta property="og:description" content="Video, music, websites, apps and AI visuals for brands and artists. Emmeeverse by Young Emmeebillz, Lagos." />
+<meta property="og:image" content="logo.webp" />
+<link rel="icon" href="logo.webp" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#0a0d14; --panel:#121724; --line:#222b3d; --text:#e8ecf5;
-    --muted:#9aa6bd; --accent:#6ea8fe; --accent2:#9b7bff;
+    --bg:#070a12; --bg2:#0a0f1c; --panel:#0e1424; --panel2:#111a2c;
+    --line:rgba(212,175,55,.16); --line2:rgba(255,255,255,.08);
+    --text:#eef1f8; --muted:#98a3ba;
+    --gold:#d9b45c; --gold2:#f3dc9a; --gold3:#a98429;
+    --max:1140px;
   }
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.55;-webkit-font-smoothing:antialiased}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-  header{padding:18px 0;border-bottom:1px solid var(--line);position:sticky;top:0;
-    background:rgba(10,13,20,.92);backdrop-filter:blur(8px);z-index:9}
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .logo{font-weight:700;letter-spacing:.3px;font-size:19px}
-  .nav a.small{color:var(--muted);font-size:14px}
-  .hero{padding:64px 0 48px;background:radial-gradient(700px 320px at 20% 0%,#1b2540 0%,transparent 70%)}
-  h1{font-size:clamp(30px,6vw,54px);line-height:1.08;margin:0 0 16px;letter-spacing:-.5px}
-  .lead{color:var(--muted);font-size:clamp(16px,2.3vw,19px);max-width:620px;margin:0 0 26px}
-  .btns{display:flex;flex-wrap:wrap;gap:12px}
-  .btn{display:inline-block;padding:13px 22px;border-radius:999px;font-weight:600;font-size:16px}
-  .btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#08101f}
-  .btn.ghost{border:1px solid var(--line);color:var(--text)}
-  section{padding:52px 0;border-top:1px solid var(--line)}
-  h2{font-size:clamp(22px,3.6vw,30px);margin:0 0 8px;letter-spacing:-.3px}
-  .sub{color:var(--muted);margin:0 0 26px}
-  .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
-  .card h3{margin:0 0 6px;font-size:18px}
-  .price{color:var(--accent);font-weight:700;font-size:17px;margin:0 0 8px}
-  .card p{margin:0;color:var(--muted);font-size:15px}
-  .work-card{display:block;background:var(--panel);border:1px solid var(--line);
-    border-radius:16px;padding:22px;color:inherit}
-  .work-card:hover{border-color:var(--accent);text-decoration:none}
-  .work-card h3{margin:0 0 6px;font-size:18px;color:var(--text)}
-  .work-card p{margin:0 0 10px;color:var(--muted);font-size:15px}
-  .work-card span{color:var(--accent);font-weight:600;font-size:15px}
-  .about{display:grid;gap:24px;grid-template-columns:1fr}
-  @media(min-width:760px){.about{grid-template-columns:1.4fr 1fr}}
-  .follow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-  .follow a{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:14px;color:var(--text)}
-  .follow a:hover{border-color:var(--accent);text-decoration:none}
-  footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--muted);font-size:14px}
-  .foot{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .goldtext{background:linear-gradient(100deg,var(--gold3),var(--gold2) 45%,var(--gold) 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(7,10,18,.82);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;height:70px}
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand img{width:40px;height:40px;border-radius:50%;
+    box-shadow:0 0 0 1px rgba(212,175,55,.35),0 6px 18px rgba(0,0,0,.5)}
+  .brand b{font-size:16px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+  .links{display:none;gap:28px;font-size:14.5px;color:var(--muted)}
+  .links a:hover{color:var(--text)}
+  @media(min-width:900px){.links{display:flex}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;
+    border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+  .btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold) 55%,var(--gold3));
+    color:#1a1405;box-shadow:0 10px 28px rgba(212,175,55,.22)}
+  .btn.gold:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(212,175,55,.3)}
+  .btn.line{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+  .btn.line:hover{border-color:var(--gold);background:rgba(212,175,55,.08)}
+  .btn.sm{padding:10px 18px;font-size:14px}
+
+  .hero{position:relative;padding:70px 0 54px;overflow:hidden}
+  .hero:before{content:"";position:absolute;inset:-30% -10% auto -10%;height:640px;
+    background:radial-gradient(620px 380px at 70% 20%,rgba(212,175,55,.16),transparent 68%),
+               radial-gradient(520px 340px at 12% 0%,rgba(62,98,190,.16),transparent 70%);
+    pointer-events:none}
+  .hero-grid{position:relative;display:grid;gap:44px;align-items:center}
+  @media(min-width:920px){.hero-grid{grid-template-columns:1.15fr .85fr;gap:56px}}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--gold);border:1px solid var(--line);
+    padding:8px 14px;border-radius:999px;background:rgba(212,175,55,.05)}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);
+    box-shadow:0 0 0 4px rgba(212,175,55,.16)}
+  h1{font-family:"Playfair Display",Georgia,serif;font-weight:700;
+    font-size:clamp(34px,6.4vw,60px);line-height:1.06;letter-spacing:-.5px;
+    margin:22px 0 18px}
+  .lead{color:var(--muted);font-size:clamp(16px,2.2vw,18.5px);max-width:560px;margin:0 0 28px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .trust{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;
+    padding-top:24px;border-top:1px solid var(--line2);font-size:13.5px;color:var(--muted)}
+  .trust span{display:flex;align-items:center;gap:8px}
+  .tick{color:var(--gold);font-weight:700}
+
+  .mark{position:relative;display:flex;justify-content:center}
+  .mark img{width:min(320px,72vw);border-radius:50%;
+    filter:drop-shadow(0 30px 60px rgba(0,0,0,.65))}
+  .mark:before{content:"";position:absolute;inset:8%;border-radius:50%;
+    background:radial-gradient(circle at 50% 50%,rgba(212,175,55,.22),transparent 62%);
+    filter:blur(24px);z-index:-1}
+  .ring{position:absolute;inset:-6%;border:1px solid rgba(212,175,55,.22);border-radius:50%;
+    animation:spin 34s linear infinite}
+  .ring:after{content:"";position:absolute;top:-3px;left:50%;width:6px;height:6px;
+    border-radius:50%;background:var(--gold2);box-shadow:0 0 12px var(--gold)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media(prefers-reduced-motion:reduce){.ring{animation:none}}
+
+  .strip{border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);
+    background:var(--bg2);overflow:hidden}
+  .strip .row{display:flex;gap:34px;padding:15px 0;font-size:13px;letter-spacing:.16em;
+    text-transform:uppercase;color:#7f8aa1;white-space:nowrap;
+    animation:slide 34s linear infinite;width:max-content}
+  .strip .row i{color:var(--gold);font-style:normal}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.strip .row{animation:none}}
+
+  section{padding:74px 0}
+  .head{max-width:620px;margin-bottom:42px}
+  .kicker{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+  h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(26px,4.2vw,38px);
+    line-height:1.14;margin:0 0 12px;letter-spacing:-.4px}
+  .head p{color:var(--muted);margin:0;font-size:16.5px}
+
+  .cards{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  .card{position:relative;background:linear-gradient(180deg,var(--panel),var(--bg2));
+    border:1px solid var(--line2);border-radius:18px;padding:26px 24px;overflow:hidden;
+    transition:border-color .22s,transform .22s}
+  .card:hover{border-color:var(--line);transform:translateY(-3px)}
+  .card:after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;
+    border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,.14),transparent 70%)}
+  .card .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(212,175,55,.1);border:1px solid var(--line);color:var(--gold2);
+    font-size:19px;margin-bottom:16px}
+  .card h3{margin:0 0 6px;font-size:18.5px;letter-spacing:-.2px}
+  .price{color:var(--gold2);font-weight:600;font-size:15px;margin:0 0 10px}
+  .card p{margin:0;color:var(--muted);font-size:14.8px}
+
+  .work{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .proj{position:relative;display:block;border-radius:20px;overflow:hidden;
+    border:1px solid var(--line2);background:var(--panel);
+    transition:transform .25s,border-color .25s}
+  .proj:hover{transform:translateY(-4px);border-color:var(--line)}
+  .proj .shot{position:relative;aspect-ratio:16/11;overflow:hidden}
+  .proj .shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+  .proj:hover .shot img{transform:scale(1.05)}
+  .proj .shot:after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 40%,rgba(7,10,18,.9))}
+  .proj .body{padding:20px 22px 24px}
+  .tag{display:inline-block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:5px 11px;margin-bottom:12px}
+  .proj h3{margin:0 0 7px;font-size:19px}
+  .proj p{margin:0;color:var(--muted);font-size:14.8px}
+  .proj .go{display:inline-block;margin-top:14px;font-weight:600;font-size:14.5px;color:var(--gold2)}
+
+  .steps{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .step{padding:26px 24px;border-radius:18px;border:1px solid var(--line2);background:var(--bg2)}
+  .num{font-family:"Playfair Display",Georgia,serif;font-size:34px;color:var(--gold);
+    opacity:.95;line-height:1;margin-bottom:14px}
+  .step h3{margin:0 0 8px;font-size:17.5px}
+  .step p{margin:0;color:var(--muted);font-size:14.8px}
+
+  .about{display:grid;gap:40px;align-items:center}
+  @media(min-width:900px){.about{grid-template-columns:.9fr 1.1fr;gap:56px}}
+  .about-img{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line2)}
+  .about-img img{width:100%;aspect-ratio:4/4.4;object-fit:cover}
+  .about p{color:var(--muted);font-size:16.5px}
+  .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .socials a{padding:9px 16px;border-radius:999px;border:1px solid var(--line2);
+    font-size:13.5px;color:var(--text);transition:.2s}
+  .socials a:hover{border-color:var(--gold);color:var(--gold2)}
+
+  .band{position:relative;padding:0 0 74px}
+  .band-in{position:relative;border-radius:26px;padding:56px 28px;text-align:center;
+    border:1px solid var(--line);overflow:hidden;
+    background:radial-gradient(700px 300px at 50% 0%,rgba(212,175,55,.16),transparent 70%),
+               linear-gradient(180deg,var(--panel2),var(--bg2))}
+  .band h2{margin:0 auto 12px;max-width:620px}
+  .band p{color:var(--muted);max-width:520px;margin:0 auto 26px;font-size:16.5px}
+
+  footer{border-top:1px solid var(--line2);padding:34px 0 44px;color:var(--muted);font-size:14px}
+  .foot{display:flex;flex-wrap:wrap;gap:16px 26px;justify-content:space-between;align-items:center}
+  .foot a:hover{color:var(--gold2)}
+  .foot .brand b{font-size:14px}
+  .foot .brand img{width:32px;height:32px}
+
+  .reveal{opacity:0;transform:translateY(14px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <div class="logo">Emmeeverse</div>
-    <a class="small" href="https://wa.me/2348074972397">Start on WhatsApp</a>
+    <a class="brand" href="#top">
+      <img src="logo.webp" alt="Emmeeverse logo" />
+      <b>Emmeeverse</b>
+    </a>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#process">How it works</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="btn gold sm" href="https://wa.me/2348074972397">Start on WhatsApp</a>
   </div>
 </header>
 
-<div class="hero">
-  <div class="wrap">
-    <h1>Creative work that sells your brand</h1>
-    <p class="lead">Video, music, images, websites and small apps. Built by Young Emmeebillz at Emmeeverse in Lagos.</p>
-    <div class="btns">
-      <a class="btn primary" href="https://wa.me/2348074972397">Start on WhatsApp</a>
-      <a class="btn ghost" href="https://drive.google.com/drive/folders/1y8qhG-N3Lpm0J6ldeXaVyYwivKoisZSB">See my work</a>
-    </div>
-  </div>
-</div>
+<main id="top">
 
-<section id="services">
-  <div class="wrap">
-    <h2>Services</h2>
-    <p class="sub">Clear prices. No guessing.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>AI video</h3>
-        <p class="price">From &#8358;80,000</p>
-        <p>Short ads, lyric videos and visual videos for music and brands.</p>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>Lagos &middot; Creative studio</span>
+        <h1>Creative work that <span class="goldtext">sells your brand</span></h1>
+        <p class="lead">Video, music, websites, apps and AI visuals. Built by Young Emmeebillz at Emmeeverse. Clear prices, fast replies, work you can open and use.</p>
+        <div class="cta">
+          <a class="btn gold" href="https://wa.me/2348074972397">Start on WhatsApp</a>
+          <a class="btn line" href="#work">See my work</a>
+        </div>
+        <div class="trust">
+          <span><span class="tick">&#10003;</span> ChopScan AI is live</span>
+          <span><span class="tick">&#10003;</span> Prices in naira</span>
+          <span><span class="tick">&#10003;</span> Reply the same day</span>
+        </div>
       </div>
-      <div class="card">
-        <h3>Websites</h3>
-        <p class="price">From &#8358;150,000</p>
-        <p>Fast pages for brands, artists and small businesses.</p>
-      </div>
-      <div class="card">
-        <h3>Small apps</h3>
-        <p class="price">From &#8358;400,000</p>
-        <p>Tools built and live, like ChopScan AI.</p>
-      </div>
-      <div class="card">
-        <h3>Music</h3>
-        <p class="price">Full song &#8358;120,000 &middot; Mixing from &#8358;50,000</p>
-        <p>Songwriting from &#8358;40,000. Full song, mixing and songwriting for artists.</p>
-      </div>
-      <div class="card">
-        <h3>Photo Restoration and Editing</h3>
-        <p class="price">From &#8358;10,000</p>
-        <p>Old and damaged photos, made clean again.</p>
+      <div class="mark">
+        <div class="ring"></div>
+        <img src="logo.webp" alt="Emmeeverse emblem" />
       </div>
     </div>
   </div>
-</section>
 
-<section id="work">
-  <div class="wrap">
-    <h2>Work</h2>
-    <p class="sub">Real things you can open and use.</p>
-    <div class="grid">
-      <a class="work-card" href="https://chopscan-ai-jt2g9e.freebuff.site/">
-        <h3>ChopScan AI</h3>
-        <p>My live food scanner app. Scan food, see what is good for you.</p>
-        <span>Open ChopScan AI &rarr;</span>
-      </a>
-      <a class="work-card" href="https://drive.google.com/drive/folders/1y8qhG-N3Lpm0J6ldeXaVyYwivKoisZSB">
-        <h3>More work</h3>
-        <p>Video, music, photos and pages I built, all in one folder.</p>
-        <span>See my work &rarr;</span>
-      </a>
-      <a class="work-card" href="https://li.sten.to/youngemmeebillz">
-        <h3>Music</h3>
-        <p>Music by Young Emmeebillz, stream the songs.</p>
-        <span>Stream music &rarr;</span>
-      </a>
+  <div class="strip">
+    <div class="row">
+      <span>AI video <i>&middot;</i> Music <i>&middot;</i> Websites <i>&middot;</i> Small apps <i>&middot;</i> AI visuals <i>&middot;</i> Photo restoration <i>&middot;</i> Livestreams <i>&middot;</i> Social content <i>&middot;</i></span>
+      <span>AI video <i>&middot;</i> Music <i>&middot;</i> Websites <i>&middot;</i> Small apps <i>&middot;</i> AI visuals <i>&middot;</i> Photo restoration <i>&middot;</i> Livestreams <i>&middot;</i> Social content <i>&middot;</i></span>
     </div>
   </div>
-</section>
 
-<section id="about">
-  <div class="wrap about">
-    <div>
-      <h2>About</h2>
-      <p class="sub">I am Emmanuel Maduawuchi, known as Young Emmeebillz. I run Emmeeverse. I make music, build web apps and make AI visuals. I built ChopScan AI, a live food scanner app, and I can build yours.</p>
+  <section id="services" class="reveal">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Services</p>
+        <h2>What I build for you</h2>
+        <p>Pick what you need. Every price is a starting point, so you know the range before we talk.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="ico">&#9654;</div>
+          <h3>AI video</h3>
+          <p class="price">From &#8358;80,000</p>
+          <p>Short ads, lyric videos and visual videos for artists and brands.</p>
+        </div>
+        <div class="card">
+          <div class="ico">&#9708;</div>
+          <h3>Websites</h3>
+          <p class="price">From &#8358;150,000</p>
+          <p>Fast, clean pages that load well on a phone and say what you sell.</p>
+        </div>
+        <div class="card">
+          <div class="ico">&#9673;</div>
+          <h3>Small apps</h3>
+          <p class="price">From &#8358;400,000</p>
+          <p>Tools built and put online, like ChopScan AI. Working, not a demo.</p>
+        </div>
+        <div class="card">
+          <div class="ico">&#9834;</div>
+          <h3>Music</h3>
+          <p class="price">Song &#8358;120,000 &middot; Mixing from &#8358;50,000</p>
+          <p>Songwriting from &#8358;40,000. Beats, vocals, mixing and release help.</p>
+        </div>
+        <div class="card">
+          <div class="ico">&#10022;</div>
+          <h3>AI visuals</h3>
+          <p class="price">Covers from &#8358;40,000</p>
+          <p>Album art, posters and brand images made with AI, then cleaned by hand.</p>
+        </div>
+        <div class="card">
+          <div class="ico">&#9679;</div>
+          <h3>Photo restoration</h3>
+          <p class="price">From &#8358;10,000</p>
+          <p>Old, torn and faded photos, made clean and sharp again.</p>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="contact">
-  <div class="wrap">
-    <h2>Ready to start?</h2>
-    <p class="sub">Tell me what you need on WhatsApp and I will send a price in one message.</p>
-    <div class="btns">
-      <a class="btn primary" href="https://wa.me/2348074972397">WhatsApp</a>
-      <a class="btn ghost" href="mailto:youngemmeebillz@gmail.com">Email</a>
-      <a class="btn ghost" href="https://selar.com/m/Emmeeverse">Selar store</a>
+  <section id="work" class="reveal" style="padding-top:10px">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">Work</p>
+        <h2>Real things you can open</h2>
+        <p>No mock-ups. Tap any card and see it yourself.</p>
+      </div>
+      <div class="work">
+        <a class="proj" href="https://chopscan-ai-jt2g9e.freebuff.site/">
+          <div class="shot"><img src="app.webp" alt="ChopScan AI app on a phone" loading="lazy" /></div>
+          <div class="body">
+            <span class="tag">App</span>
+            <h3>ChopScan AI</h3>
+            <p>A live food scanner. Point your phone at a plate, learn what is in it.</p>
+            <span class="go">Open the app &rarr;</span>
+          </div>
+        </a>
+        <a class="proj" href="https://li.sten.to/youngemmeebillz">
+          <div class="shot"><img src="music.webp" alt="Young Emmeebillz in the studio" loading="lazy" /></div>
+          <div class="body">
+            <span class="tag">Music</span>
+            <h3>Young Emmeebillz</h3>
+            <p>Songs written, recorded and mixed in house. Stream the catalogue.</p>
+            <span class="go">Hear the music &rarr;</span>
+          </div>
+        </a>
+        <a class="proj" href="https://drive.google.com/drive/folders/1y8qhG-N3Lpm0J6ldeXaVyYwivKoisZSB">
+          <div class="shot"><img src="video.webp" alt="Camera on a video set" loading="lazy" /></div>
+          <div class="body">
+            <span class="tag">Video</span>
+            <h3>Video and visuals</h3>
+            <p>Ads, lyric videos and AI scenes for artists and brands.</p>
+            <span class="go">See the reel &rarr;</span>
+          </div>
+        </a>
+        <a class="proj" href="https://wa.me/2348074972397">
+          <div class="shot"><img src="restore.webp" alt="Old photo restored beside the damaged original" loading="lazy" /></div>
+          <div class="body">
+            <span class="tag">Restoration</span>
+            <h3>Photo restoration</h3>
+            <p>Torn and faded family photos, brought back clean and sharp.</p>
+            <span class="go">Send a photo &rarr;</span>
+          </div>
+        </a>
+      </div>
     </div>
-    <p style="margin:22px 0 0;color:var(--muted)">Learn any of these skills on my <a href="https://selar.com/m/Emmeeverse">Selar store</a>, or text me on any of my platforms.</p>
-    <h3 style="margin:30px 0 0;font-size:17px">Follow Emmeeverse</h3>
-    <div class="follow">
-      <a href="https://www.youtube.com/@Emmeeverse">YouTube</a>
-      <a href="https://www.instagram.com/emmeeverse">Instagram</a>
-      <a href="https://www.tiktok.com/@emmeeverse">TikTok</a>
-      <a href="https://li.sten.to/youngemmeebillz">Music</a>
+  </section>
+
+  <section id="process" class="reveal">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">How it works</p>
+        <h2>Three steps. That is all</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">01</div>
+          <h3>You send a message</h3>
+          <p>Tell me what you need on WhatsApp. A voice note is fine.</p>
+        </div>
+        <div class="step">
+          <div class="num">02</div>
+          <h3>I send a price and a plan</h3>
+          <p>One message with the price, the time and what you get. No hidden fees.</p>
+        </div>
+        <div class="step">
+          <div class="num">03</div>
+          <h3>I build it and hand it over</h3>
+          <p>You see work in progress. When it is done, you get every file and link.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="reveal" style="padding-top:20px">
+    <div class="wrap about">
+      <div class="about-img">
+        <img src="music.webp" alt="Young Emmeebillz in the studio" loading="lazy" />
+      </div>
+      <div>
+        <p class="kicker">About</p>
+        <h2>One studio. Many skills.</h2>
+        <p>I am Emmanuel Maduawuchi, known as Young Emmeebillz. I run Emmeeverse, a creative studio in Lagos.</p>
+        <p>I write and produce music, build web apps, design pages and make AI visuals. I built ChopScan AI and many smaller tools. I can build yours too.</p>
+        <p>You talk to me, not to a team. That keeps the price fair and the work fast.</p>
+        <div class="socials">
+          <a href="https://www.youtube.com/@Emmeeverse">YouTube</a>
+          <a href="https://www.instagram.com/emmeeverse">Instagram</a>
+          <a href="https://www.tiktok.com/@emmeeverse">TikTok</a>
+          <a href="https://li.sten.to/youngemmeebillz">Music</a>
+          <a href="https://selar.com/m/Emmeeverse">Selar store</a>
+          <a href="https://drive.google.com/drive/folders/1y8qhG-N3Lpm0J6ldeXaVyYwivKoisZSB">Portfolio</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="band-in reveal">
+        <h2>Have a project in mind?</h2>
+        <p>Send a message now. I will reply with a price and a plan the same day.</p>
+        <div class="cta" style="justify-content:center">
+          <a class="btn gold" href="https://wa.me/2348074972397">Chat on WhatsApp</a>
+          <a class="btn line" href="mailto:youngemmeebillz@gmail.com">Send an email</a>
+        </div>
+      </div>
     </div>
   </div>
-</section>
+
+</main>
 
 <footer>
   <div class="wrap foot">
-    <div>Emmeeverse &middot; Creative services, digital guides and original music.</div>
+    <div class="brand">
+      <img src="logo.webp" alt="Emmeeverse logo" />
+      <b>Emmeeverse</b>
+    </div>
+    <div>Creative services, digital guides and original music. Lagos, Nigeria.</div>
     <div>
-      <a href="https://wa.me/2348074972397">+234 807 497 2397</a> &nbsp;
+      <a href="https://wa.me/2348074972397">+234 807 497 2397</a> &nbsp;&middot;&nbsp;
       <a href="mailto:youngemmeebillz@gmail.com">youngemmeebillz@gmail.com</a>
     </div>
   </div>
 </footer>
 
+<script>
+  (function(){
+    var els = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}
+      });
+    },{threshold:.12});
+    els.forEach(function(e){io.observe(e)});
+  })();
+</script>
 </body>
 </html>
