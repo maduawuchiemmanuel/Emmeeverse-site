@@ -181,6 +181,14 @@
   .fadeup{animation:fadeup .8s cubic-bezier(.2,.7,.3,1) both}
   @keyframes fadeup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   @media(prefers-reduced-motion:reduce){.fadeup{animation:none}}
+  .switchers{display:flex;gap:8px;align-items:center;margin-left:auto}
+  .switcher{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;
+    border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.02);
+    font-size:13px;color:var(--text)}
+  .switcher select{background:transparent;border:0;color:inherit;font:inherit;cursor:pointer;outline:none}
+  .switcher .globe{font-size:14px;line-height:1}
+  @media(max-width:560px){.switchers{gap:6px}.switcher{padding:5px 8px;font-size:12px}}
+
 </style>
 </head>
 <body>
@@ -197,6 +205,26 @@
       <a href="#process">How it works</a>
       <a href="#about">About</a>
     </nav>
+    <div class="switchers">
+      <label class="switcher" aria-label="Language">
+        <span class="globe" aria-hidden="true">🌐</span>
+        <select id="langSwitch" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="fr">FR</option>
+          <option value="es">ES</option>
+          <option value="pt">PT</option>
+        </select>
+      </label>
+      <label class="switcher" aria-label="Currency">
+        <select id="currencySwitch" aria-label="Currency">
+          <option value="both">NGN + USD</option>
+          <option value="NGN">NGN</option>
+          <option value="USD">USD</option>
+          <option value="GBP">GBP</option>
+          <option value="EUR">EUR</option>
+        </select>
+      </label>
+    </div>
     <a class="btn gold sm" href="https://wa.me/2348074972397">Start on WhatsApp</a>
   </div>
 </header>
@@ -228,8 +256,8 @@
 
   <div class="strip">
     <div class="row">
-      <span>AI video <i>&middot;</i> Music <i>&middot;</i> Websites <i>&middot;</i> Small apps <i>&middot;</i> AI visuals <i>&middot;</i> Photo editing, refix and restoration <i>&middot;</i> Livestreams <i>&middot;</i> Social content <i>&middot;</i></span>
-      <span>AI video <i>&middot;</i> Music <i>&middot;</i> Websites <i>&middot;</i> Small apps <i>&middot;</i> AI visuals <i>&middot;</i> Photo editing, refix and restoration <i>&middot;</i> Livestreams <i>&middot;</i> Social content <i>&middot;</i></span>
+      <span>AI video <i>&middot;</i> Music <i>&middot;</i> Websites <i>&middot;</i> Small apps <i>&middot;</i> AI visuals <i>&middot;</i> Photo editing, refix, edit, remix and restoration <i>&middot;</i> Livestreams <i>&middot;</i> Social content <i>&middot;</i></span>
+      <span>AI video <i>&middot;</i> Music <i>&middot;</i> Websites <i>&middot;</i> Small apps <i>&middot;</i> AI visuals <i>&middot;</i> Photo editing, refix, edit, remix and restoration <i>&middot;</i> Livestreams <i>&middot;</i> Social content <i>&middot;</i></span>
     </div>
   </div>
 
@@ -239,74 +267,76 @@
         <p class="kicker">Services</p>
         <h2>What I build for you</h2>
         <p>Pick what you need. All prices are negotiable. Pay in naira or in dollars, whichever is easier for you.</p>
+        <p>One free sample before you pay.</p>
+        <p>50% deposit starts the work. The rest when you approve it.</p>
       </div>
       <div class="cards">
         <div class="card">
           <div class="ico">&#9654;</div>
           <h3>AI video</h3>
-          <p class="price">From &#8358;85,000 &middot; $55 and upward</p>
+          <p class="price" data-price="aiVideo">From &#8358;85,000 &middot; $55 and upward</p>
           <p>Short ads, lyric videos and visual videos for artists and brands.</p>
         </div>
         <div class="card">
           <div class="ico">&#9708;</div>
           <h3>Websites</h3>
-          <p class="price">From &#8358;200,000 &middot; $130 and upward</p>
+          <p class="price" data-price="websites">From &#8358;200,000 &middot; $130 and upward</p>
           <p>Fast, clean pages that load well on a phone and say what you sell.</p>
         </div>
         <div class="card">
           <div class="ico">&#9673;</div>
           <h3>Small apps</h3>
-          <p class="price">From &#8358;480,000 &middot; $320 and upward</p>
+          <p class="price" data-price="smallApps">From &#8358;480,000 &middot; $320 and upward</p>
           <p>Tools built and put online, like ChopScan AI. Working, not a demo.</p>
         </div>
         <div class="card">
           <div class="ico">&#9834;</div>
           <h3>Music</h3>
-          <p class="price">Song from &#8358;130,000 &middot; $85 and upward</p>
-          <p>Mixing from &#8358;40,000 &middot; $27 and upward. Songwriting from &#8358;38,000 &middot; $25 and upward. Beats, vocals, mixing and release help.</p>
+          <p class="price" data-price="musicSong">Song from &#8358;130,000 &middot; $85 and upward</p>
+          <p><span data-price="musicMixing">Mixing from &#8358;40,000 &middot; $27 and upward</span>. <span data-price="musicWriting">Songwriting from &#8358;38,000 &middot; $25 and upward</span>. Beats, vocals, mixing and release help.</p>
         </div>
         <div class="card">
           <div class="ico">&#10022;</div>
           <h3>AI visuals</h3>
-          <p class="price">Covers from &#8358;38,000 &middot; $25 and upward</p>
+          <p class="price" data-price="aiVisuals">Covers from &#8358;38,000 &middot; $25 and upward</p>
           <p>Album art, posters and brand images made with AI, then cleaned by hand.</p>
         </div>
         <div class="card">
           <div class="ico">&#9679;</div>
           <h3>Photo editing, refix, edit, remix and restoration</h3>
-          <p class="price">Photo editing, refix, edit, remix and restoration from &#8358;12,000 &middot; $8 and upward</p>
-          <p>Restoration from &#8358;18,000 &middot; $12 a photo and upward, or &#8358;45,000 &middot; $30 for three. I edit, refix, remix and restore: old, torn and faded photos brought back, colours fixed, backgrounds changed, faces made clean.</p>
+          <p class="price" data-price="photoEdit">Photo editing, refix, edit, remix and restoration from &#8358;12,000 &middot; $8 and upward</p>
+          <p><span data-price="photoRestore">Restoration from &#8358;18,000 &middot; $12 a photo and upward, or &#8358;45,000 &middot; $30 for three.</span> I edit, refix, remix and restore: old, torn and faded photos brought back, colours fixed, backgrounds changed, faces made clean.</p>
         </div>
 
         <div class="card">
           <div class="ico">&#9998;</div>
           <h3>Live event sketching</h3>
-          <p class="price">From &#8358;130,000 &middot; $85 and upward for 3 hours</p>
+          <p class="price" data-price="liveSketch">From &#8358;130,000 &middot; $85 and upward for 3 hours</p>
           <p>I draw your guests live at the event. Framed art from the day itself.</p>
         </div>
         <div class="card">
           <div class="ico">&#9678;</div>
           <h3>Livestream</h3>
-          <p class="price">From &#8358;160,000 &middot; $105 and upward</p>
+          <p class="price" data-price="livestream">From &#8358;160,000 &middot; $105 and upward</p>
           <p>Two cameras, clean sound and a private link for guests abroad.</p>
         </div>
         <div class="card">
           <div class="ico">&#9737;</div>
           <h3>Social media management</h3>
-          <p class="price">From &#8358;130,000 &middot; $85 a month and upward</p>
+          <p class="price" data-price="social">From &#8358;130,000 &middot; $85 a month and upward</p>
           <p>Posts, captions, short videos and replies, kept in your own voice.</p>
         </div>
         <div class="card">
           <div class="ico">&#10003;</div>
           <h3>AI evaluation</h3>
-          <p class="price">From &#8358;80,000 &middot; $55 and upward</p>
+          <p class="price" data-price="aiEval">From &#8358;80,000 &middot; $55 and upward</p>
           <p>Careful human checks on AI output: ratings, labels, reviews and data work for AI teams.</p>
         </div>
         <div class="card">
           <div class="ico">&#9679;</div>
           <h3>ChopScan AI</h3>
-          <p class="price">From &#8358;12,000 &middot; $10 a month and upward</p>
-          <p>My food app for restaurants: your menu scanned, dishes online, one link to share. &#8358;96,000 &middot; $79 a year if you pay yearly.</p>
+          <p class="price" data-price="chopscanMonthly">From &#8358;12,000 &middot; $10 a month and upward</p>
+          <p>My food app for restaurants: your menu scanned, dishes online, one link to share. <span data-price="chopscanAnnual">&#8358;96,000 &middot; $79 a year if you pay yearly.</span></p>
         </div>
       </div>
     </div>
@@ -449,6 +479,420 @@
 
 <script>
   document.documentElement.classList.add('js');
+
+  (function () {
+    var RATES = { USD: 1550, GBP: 1960, EUR: 1690 };
+
+    var PRICE_DATA = {
+      aiVideo: { naira: 85000, usd: 55 },
+      websites: { naira: 200000, usd: 130 },
+      smallApps: { naira: 480000, usd: 320 },
+      musicSong: { naira: 130000, usd: 85 },
+      musicMixing: { naira: 40000, usd: 27 },
+      musicWriting: { naira: 38000, usd: 25 },
+      aiVisuals: { naira: 38000, usd: 25 },
+      photoEdit: { naira: 12000, usd: 8 },
+      photoRestore: { naira: [18000, 45000], usd: [12, 30] },
+      liveSketch: { naira: 130000, usd: 85 },
+      livestream: { naira: 160000, usd: 105 },
+      social: { naira: 130000, usd: 85 },
+      aiEval: { naira: 80000, usd: 55 },
+      chopscanMonthly: { naira: 12000, usd: 10 },
+      chopscanAnnual: { naira: 96000, usd: 79 }
+    };
+
+    var PRICE_TPL = {
+      aiVideo: { en: 'From {0} and upward', fr: 'À partir de {0} et plus', es: 'Desde {0} en adelante', pt: 'A partir de {0} e acima' },
+      websites: { en: 'From {0} and upward', fr: 'À partir de {0} et plus', es: 'Desde {0} en adelante', pt: 'A partir de {0} e acima' },
+      smallApps: { en: 'From {0} and upward', fr: 'À partir de {0} et plus', es: 'Desde {0} en adelante', pt: 'A partir de {0} e acima' },
+      musicSong: { en: 'Song from {0} and upward', fr: 'Chanson à partir de {0} et plus', es: 'Canción desde {0} en adelante', pt: 'Música a partir de {0} e acima' },
+      musicMixing: { en: 'Mixing from {0} and upward', fr: 'Mixage à partir de {0} et plus', es: 'Mezcla desde {0} en adelante', pt: 'Mixagem a partir de {0} e acima' },
+      musicWriting: { en: 'Songwriting from {0} and upward', fr: 'Écriture de chanson à partir de {0} et plus', es: 'Composición desde {0} en adelante', pt: 'Composição a partir de {0} e acima' },
+      aiVisuals: { en: 'Covers from {0} and upward', fr: 'Pochettes à partir de {0} et plus', es: 'Portadas desde {0} en adelante', pt: 'Capas a partir de {0} e acima' },
+      photoEdit: { en: 'Photo editing, refix, edit, remix and restoration from {0} and upward', fr: 'Retouche photo, refix, édition, remix et restauration à partir de {0} et plus', es: 'Edición, refix, edición, remix y restauración de fotos desde {0} en adelante', pt: 'Edição, refix, edição, remix e restauração de fotos a partir de {0} e acima' },
+      photoRestore: { en: 'Restoration from {0} a photo and upward, or {1} for three.', fr: 'Restauration à partir de {0} par photo et plus, ou {1} pour trois.', es: 'Restauración desde {0} por foto y más, o {1} por tres.', pt: 'Restauração a partir de {0} por foto e acima, ou {1} por três.' },
+      liveSketch: { en: 'From {0} and upward for 3 hours', fr: 'À partir de {0} et plus pour 3 heures', es: 'Desde {0} en adelante por 3 horas', pt: 'A partir de {0} e acima por 3 horas' },
+      livestream: { en: 'From {0} and upward', fr: 'À partir de {0} et plus', es: 'Desde {0} en adelante', pt: 'A partir de {0} e acima' },
+      social: { en: 'From {0} a month and upward', fr: 'À partir de {0} par mois et plus', es: 'Desde {0} al mes en adelante', pt: 'A partir de {0} por mês e acima' },
+      aiEval: { en: 'From {0} and upward', fr: 'À partir de {0} et plus', es: 'Desde {0} en adelante', pt: 'A partir de {0} e acima' },
+      chopscanMonthly: { en: 'From {0} a month and upward', fr: 'À partir de {0} par mois et plus', es: 'Desde {0} al mes en adelante', pt: 'A partir de {0} por mês e acima' },
+      chopscanAnnual: { en: '{0} a year if you pay yearly.', fr: '{0} par an si vous payez à l\'année.', es: '{0} al año si pagas anualmente.', pt: '{0} por ano se pagar anualmente.' }
+    };
+
+    function nairaFmt(n) { return '\u20A6' + Number(n).toLocaleString('en-US'); }
+    function usdFmt(n) { return '$' + Number(n).toLocaleString('en-US'); }
+    function gbpFmt(n) { return '\u00A3' + Math.ceil(Number(n) / RATES.GBP).toLocaleString('en-US'); }
+    function eurFmt(n) { return '\u20AC' + Math.ceil(Number(n) / RATES.EUR).toLocaleString('en-US'); }
+
+    function amountFor(key, currency, idx) {
+      var d = PRICE_DATA[key];
+      var n = Array.isArray(d.naira) ? d.naira[idx] : d.naira;
+      var u = Array.isArray(d.usd) ? d.usd[idx] : d.usd;
+      if (currency === 'both') return nairaFmt(n) + ' \u00B7 ' + usdFmt(u);
+      if (currency === 'NGN') return nairaFmt(n);
+      if (currency === 'USD') return usdFmt(u);
+      if (currency === 'GBP') return gbpFmt(n);
+      if (currency === 'EUR') return eurFmt(n);
+      return nairaFmt(n);
+    }
+
+    function renderTemplate(tpl, key, currency) {
+      return tpl.replace(/\{(\d+)\}/g, function (_, i) {
+        return amountFor(key, currency, Number(i));
+      });
+    }
+
+    function renderPrices(currency, lang) {
+      var nodes = document.querySelectorAll('[data-price]');
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        var key = el.getAttribute('data-price');
+        var tplObj = PRICE_TPL[key];
+        if (!tplObj) continue;
+        var tpl = tplObj[lang] || tplObj.en;
+        el.textContent = renderTemplate(tpl, key, currency);
+      }
+    }
+
+    var TRANSLATIONS = {
+      fr: {
+        'Emmeeverse — Creative Work for Your Brand': 'Emmeeverse — Travail créatif pour votre marque',
+        'Emmeeverse': 'Emmeeverse',
+        'Services': 'Services',
+        'Work': 'Travail',
+        'How it works': 'Comment ça marche',
+        'About': 'À propos',
+        'Start on WhatsApp': 'Démarrer sur WhatsApp',
+        'Lagos · Creative studio': 'Lagos · Studio créatif',
+        'Creative work that': 'Travail créatif qui',
+        'sells your brand': 'vend votre marque',
+        'Video, music, websites, apps and AI visuals. Built by Young Emmeebillz at Emmeeverse. Clear prices, fast replies, work you can open and use.': 'Vidéo, musique, sites web, applications et visuels IA. Créé par Young Emmeebillz chez Emmeeverse. Prix clairs, réponses rapides, travail prêt à l\'emploi.',
+        'See my work': 'Voir mon travail',
+        'ChopScan AI is live': 'ChopScan AI est en ligne',
+        'Prices in naira': 'Prix en naira',
+        'Reply the same day': 'Réponse le même jour',
+        'AI video': 'Vidéo IA',
+        'Music': 'Musique',
+        'Websites': 'Sites web',
+        'Small apps': 'Petites applications',
+        'AI visuals': 'Visuels IA',
+        'Photo editing, refix, edit, remix and restoration': 'Retouche photo, refix, édition, remix et restauration',
+        'Livestreams': 'Directs',
+        'Social content': 'Contenu social',
+        'What I build for you': 'Ce que je construis pour vous',
+        'Pick what you need. All prices are negotiable. Pay in naira or in dollars, whichever is easier for you.': 'Choisissez ce dont vous avez besoin. Tous les prix sont négociables. Payez en naira ou en dollars, selon ce qui vous convient.',
+        'One free sample before you pay.': 'Un échantillon gratuit avant de payer.',
+        '50% deposit starts the work. The rest when you approve it.': 'Un acompte de 50% lance le travail. Le reste à votre validation.',
+        'Short ads, lyric videos and visual videos for artists and brands.': 'Courtes publicités, vidéos paroles et vidéos visuelles pour artistes et marques.',
+        'Fast, clean pages that load well on a phone and say what you sell.': 'Pages rapides et propres qui chargent bien sur téléphone et disent ce que vous vendez.',
+        'Tools built and put online, like ChopScan AI. Working, not a demo.': 'Outils construits et mis en ligne, comme ChopScan AI. Fonctionnels, pas une démo.',
+        'Beats, vocals, mixing and release help.': 'Beats, voix, mixage et aide à la sortie.',
+        'Album art, posters and brand images made with AI, then cleaned by hand.': 'Pochettes, affiches et images de marque créées avec l\'IA, puis nettoyées à la main.',
+        'I edit, refix, remix and restore: old, torn and faded photos brought back, colours fixed, backgrounds changed, faces made clean.': 'J\'édite, je refixe, je remixe et je restaure : vieilles photos déchirées et fanées rendues propres, couleurs corrigées, fonds changés, visages nettoyés.',
+        'Live event sketching': 'Croquis en direct à l\'événement',
+        'I draw your guests live at the event. Framed art from the day itself.': 'Je dessine vos invités en direct pendant l\'événement. Art encadré du jour même.',
+        'Livestream': 'Direct',
+        'Two cameras, clean sound and a private link for guests abroad.': 'Deux caméras, son propre et lien privé pour les invités à l\'étranger.',
+        'Social media management': 'Gestion des réseaux sociaux',
+        'Posts, captions, short videos and replies, kept in your own voice.': 'Publications, légendes, courtes vidéos et réponses, dans votre propre voix.',
+        'AI evaluation': 'Évaluation IA',
+        'Careful human checks on AI output: ratings, labels, reviews and data work for AI teams.': 'Vérifications humaines soignées de la sortie IA : notes, étiquettes, avis et travail de données pour les équipes IA.',
+        'ChopScan AI': 'ChopScan AI',
+        'My food app for restaurants: your menu scanned, dishes online, one link to share.': 'Mon application alimentaire pour restaurants : votre menu scanné, plats en ligne, un lien à partager.',
+        'Real things you can open': 'De vraies choses à ouvrir',
+        'No mock-ups. Tap any card and see it yourself.': 'Pas de maquettes. Touchez une carte et voyez par vous-même.',
+        'App': 'Application',
+        'A live food scanner. Point your phone at a plate, learn what is in it.': 'Un scanner alimentaire en direct. Pointez votre téléphone vers une assiette, découvrez ce qu\'elle contient.',
+        'Open the app →': 'Ouvrir l\'application →',
+        'Young Emmeebillz': 'Young Emmeebillz',
+        'Songs written, recorded and mixed in house. Stream the catalogue.': 'Chansons écrites, enregistrées et mixées en interne. Écoutez le catalogue.',
+        'Hear the music →': 'Écouter la musique →',
+        'Video': 'Vidéo',
+        'Video and visuals': 'Vidéo et visuels',
+        'Ads, lyric videos and AI scenes for artists and brands.': 'Publicités, vidéos paroles et scènes IA pour artistes et marques.',
+        'See the reel →': 'Voir la bobine →',
+        'Restoration': 'Restauration',
+        'Photo restoration': 'Restauration photo',
+        'Torn and faded family photos, brought back clean and sharp.': 'Photos de famille déchirées et fanées, rendues propres et nettes.',
+        'Send a photo →': 'Envoyer une photo →',
+        'Editing': 'Retouche',
+        'Photo editing': 'Retouche photo',
+        'Colour, light and clean-up work. Portraits, product shots and brand photos.': 'Travail de couleur, de lumière et de nettoyage. Portraits, photos produits et photos de marque.',
+        'Three steps. That is all': 'Trois étapes. C\'est tout',
+        'You send a message': 'Vous envoyez un message',
+        'Tell me what you need on WhatsApp. A voice note is fine.': 'Dites-moi ce dont vous avez besoin sur WhatsApp. Un message vocal convient.',
+        'I send a price and a plan': 'J\'envoie un prix et un plan',
+        'One message with the price, the time and what you get. No hidden fees.': 'Un message avec le prix, le délai et ce que vous obtenez. Pas de frais cachés.',
+        'I build it and hand it over': 'Je le construis et je le remets',
+        'You see work in progress. When it is done, you get every file and link.': 'Vous voyez le travail en cours. Une fois terminé, vous recevez tous les fichiers et liens.',
+        'One studio. Many skills.': 'Un studio. Beaucoup de compétences.',
+        'I am Emmanuel Maduawuchi, known as Young Emmeebillz. I run Emmeeverse, a creative studio in Lagos.': 'Je suis Emmanuel Maduawuchi, connu sous le nom de Young Emmeebillz. Je dirige Emmeeverse, un studio créatif à Lagos.',
+        'I write and produce music, build web apps, design pages and make AI visuals. I built ChopScan AI and many smaller tools. I can build yours too.': 'J\'écris et produis de la musique, je crée des applications web, je conçois des pages et je réalise des visuels IA. J\'ai créé ChopScan AI et bien d\'autres outils. Je peux créer le vôtre aussi.',
+        'You talk to me, not to a team. That keeps the price fair and the work fast.': 'Vous parlez avec moi, pas avec une équipe. Cela garde le prix juste et le travail rapide.',
+        'YouTube': 'YouTube',
+        'Instagram': 'Instagram',
+        'TikTok': 'TikTok',
+        'Selar store': 'Boutique Selar',
+        'Portfolio': 'Portfolio',
+        'Have a project in mind?': 'Un projet en tête ?',
+        'Send a message now. I will reply with a price and a plan the same day.': 'Envoyez un message maintenant. Je répondrai avec un prix et un plan le même jour.',
+        'Chat on WhatsApp': 'Discuter sur WhatsApp',
+        'Send an email': 'Envoyer un e-mail',
+        'Creative services, digital guides and original music. Lagos, Nigeria.': 'Services créatifs, guides numériques et musique originale. Lagos, Nigeria.',
+        '+234 807 497 2397': '+234 807 497 2397',
+        'youngemmeebillz@gmail.com': 'youngemmeebillz@gmail.com'
+      },
+      es: {
+        'Emmeeverse — Creative Work for Your Brand': 'Emmeeverse — Trabajo creativo para tu marca',
+        'Emmeeverse': 'Emmeeverse',
+        'Services': 'Servicios',
+        'Work': 'Trabajo',
+        'How it works': 'Cómo funciona',
+        'About': 'Acerca de',
+        'Start on WhatsApp': 'Empezar en WhatsApp',
+        'Lagos · Creative studio': 'Lagos · Estudio creativo',
+        'Creative work that': 'Trabajo creativo que',
+        'sells your brand': 'vende tu marca',
+        'Video, music, websites, apps and AI visuals. Built by Young Emmeebillz at Emmeeverse. Clear prices, fast replies, work you can open and use.': 'Vídeo, música, sitios web, aplicaciones y visuales IA. Creado por Young Emmeebillz en Emmeeverse. Precios claros, respuestas rápidas, trabajo listo para usar.',
+        'See my work': 'Ver mi trabajo',
+        'ChopScan AI is live': 'ChopScan AI está en línea',
+        'Prices in naira': 'Precios en naira',
+        'Reply the same day': 'Respuesta el mismo día',
+        'AI video': 'Vídeo IA',
+        'Music': 'Música',
+        'Websites': 'Sitios web',
+        'Small apps': 'Pequeñas aplicaciones',
+        'AI visuals': 'Visuales IA',
+        'Photo editing, refix, edit, remix and restoration': 'Edición, refix, edición, remix y restauración de fotos',
+        'Livestreams': 'Transmisiones en vivo',
+        'Social content': 'Contenido social',
+        'What I build for you': 'Lo que construyo para ti',
+        'Pick what you need. All prices are negotiable. Pay in naira or in dollars, whichever is easier for you.': 'Elige lo que necesitas. Todos los precios son negociables. Paga en naira o en dólares, lo que te sea más fácil.',
+        'One free sample before you pay.': 'Una muestra gratis antes de pagar.',
+        '50% deposit starts the work. The rest when you approve it.': 'Un depósito del 50% inicia el trabajo. El resto cuando lo apruebes.',
+        'Short ads, lyric videos and visual videos for artists and brands.': 'Anuncios cortos, vídeos con letra y vídeos visuales para artistas y marcas.',
+        'Fast, clean pages that load well on a phone and say what you sell.': 'Páginas rápidas y limpias que cargan bien en un teléfono y dicen lo que vendes.',
+        'Tools built and put online, like ChopScan AI. Working, not a demo.': 'Herramientas construidas y puestas en línea, como ChopScan AI. Funcionan, no son una demo.',
+        'Beats, vocals, mixing and release help.': 'Beats, voces, mezcla y ayuda para el lanzamiento.',
+        'Album art, posters and brand images made with AI, then cleaned by hand.': 'Portadas, carteles e imágenes de marca creadas con IA, luego limpiadas a mano.',
+        'I edit, refix, remix and restore: old, torn and faded photos brought back, colours fixed, backgrounds changed, faces made clean.': 'Edito, refixo, remixeo y restauro: fotos antiguas, rotas y descoloridas devueltas limpias, colores corregidos, fondos cambiados, rostros limpios.',
+        'Live event sketching': 'Croquis en vivo en el evento',
+        'I draw your guests live at the event. Framed art from the day itself.': 'Dibujo a tus invitados en vivo durante el evento. Arte enmarcado del mismo día.',
+        'Livestream': 'Transmisión en vivo',
+        'Two cameras, clean sound and a private link for guests abroad.': 'Dos cámaras, sonido limpio y enlace privado para invitados en el extranjero.',
+        'Social media management': 'Gestión de redes sociales',
+        'Posts, captions, short videos and replies, kept in your own voice.': 'Publicaciones, pies de foto, vídeos cortos y respuestas, en tu propia voz.',
+        'AI evaluation': 'Evaluación IA',
+        'Careful human checks on AI output: ratings, labels, reviews and data work for AI teams.': 'Revisiones humanas cuidadosas de la salida IA: valoraciones, etiquetas, reseñas y trabajo de datos para equipos de IA.',
+        'ChopScan AI': 'ChopScan AI',
+        'My food app for restaurants: your menu scanned, dishes online, one link to share.': 'Mi aplicación de comida para restaurantes: tu menú escaneado, platos en línea, un enlace para compartir.',
+        'Real things you can open': 'Cosas reales que puedes abrir',
+        'No mock-ups. Tap any card and see it yourself.': 'Sin maquetas. Toca una tarjeta y mírala tú mismo.',
+        'App': 'Aplicación',
+        'A live food scanner. Point your phone at a plate, learn what is in it.': 'Un escáner de comida en vivo. Apunta tu teléfono a un plato, descubre qué tiene.',
+        'Open the app →': 'Abrir la aplicación →',
+        'Young Emmeebillz': 'Young Emmeebillz',
+        'Songs written, recorded and mixed in house. Stream the catalogue.': 'Canciones escritas, grabadas y mezcladas en casa. Escucha el catálogo.',
+        'Hear the music →': 'Escuchar la música →',
+        'Video': 'Vídeo',
+        'Video and visuals': 'Vídeo y visuales',
+        'Ads, lyric videos and AI scenes for artists and brands.': 'Anuncios, vídeos con letra y escenas IA para artistas y marcas.',
+        'See the reel →': 'Ver el carrete →',
+        'Restoration': 'Restauración',
+        'Photo restoration': 'Restauración de fotos',
+        'Torn and faded family photos, brought back clean and sharp.': 'Fotos familiares rotas y descoloridas, devueltas limpias y nítidas.',
+        'Send a photo →': 'Enviar una foto →',
+        'Editing': 'Edición',
+        'Photo editing': 'Edición de fotos',
+        'Colour, light and clean-up work. Portraits, product shots and brand photos.': 'Trabajo de color, luz y limpieza. Retratos, fotos de producto y fotos de marca.',
+        'Three steps. That is all': 'Tres pasos. Eso es todo',
+        'You send a message': 'Envías un mensaje',
+        'Tell me what you need on WhatsApp. A voice note is fine.': 'Dime lo que necesitas en WhatsApp. Un mensaje de voz está bien.',
+        'I send a price and a plan': 'Envío un precio y un plan',
+        'One message with the price, the time and what you get. No hidden fees.': 'Un mensaje con el precio, el tiempo y lo que obtienes. Sin cargos ocultos.',
+        'I build it and hand it over': 'Lo construyo y lo entrego',
+        'You see work in progress. When it is done, you get every file and link.': 'Ves el trabajo en progreso. Cuando termina, recibes todos los archivos y enlaces.',
+        'One studio. Many skills.': 'Un estudio. Muchas habilidades.',
+        'I am Emmanuel Maduawuchi, known as Young Emmeebillz. I run Emmeeverse, a creative studio in Lagos.': 'Soy Emmanuel Maduawuchi, conocido como Young Emmeebillz. Dirijo Emmeeverse, un estudio creativo en Lagos.',
+        'I write and produce music, build web apps, design pages and make AI visuals. I built ChopScan AI and many smaller tools. I can build yours too.': 'Escribo y produzco música, creo aplicaciones web, diseño páginas y hago visuales IA. Construí ChopScan AI y muchas herramientas más pequeñas. También puedo construir la tuya.',
+        'You talk to me, not to a team. That keeps the price fair and the work fast.': 'Hablas conmigo, no con un equipo. Eso mantiene el precio justo y el trabajo rápido.',
+        'YouTube': 'YouTube',
+        'Instagram': 'Instagram',
+        'TikTok': 'TikTok',
+        'Selar store': 'Tienda Selar',
+        'Portfolio': 'Portafolio',
+        'Have a project in mind?': '¿Tienes un proyecto en mente?',
+        'Send a message now. I will reply with a price and a plan the same day.': 'Envía un mensaje ahora. Responderé con un precio y un plan el mismo día.',
+        'Chat on WhatsApp': 'Chatear en WhatsApp',
+        'Send an email': 'Enviar un correo',
+        'Creative services, digital guides and original music. Lagos, Nigeria.': 'Servicios creativos, guías digitales y música original. Lagos, Nigeria.',
+        '+234 807 497 2397': '+234 807 497 2397',
+        'youngemmeebillz@gmail.com': 'youngemmeebillz@gmail.com'
+      },
+      pt: {
+        'Emmeeverse — Creative Work for Your Brand': 'Emmeeverse — Trabalho criativo para sua marca',
+        'Emmeeverse': 'Emmeeverse',
+        'Services': 'Serviços',
+        'Work': 'Trabalho',
+        'How it works': 'Como funciona',
+        'About': 'Sobre',
+        'Start on WhatsApp': 'Começar no WhatsApp',
+        'Lagos · Creative studio': 'Lagos · Estúdio criativo',
+        'Creative work that': 'Trabalho criativo que',
+        'sells your brand': 'vende sua marca',
+        'Video, music, websites, apps and AI visuals. Built by Young Emmeebillz at Emmeeverse. Clear prices, fast replies, work you can open and use.': 'Vídeo, música, sites, aplicativos e visuais IA. Criado por Young Emmeebillz na Emmeeverse. Preços claros, respostas rápidas, trabalho pronto para usar.',
+        'See my work': 'Ver meu trabalho',
+        'ChopScan AI is live': 'ChopScan AI está no ar',
+        'Prices in naira': 'Preços em naira',
+        'Reply the same day': 'Resposta no mesmo dia',
+        'AI video': 'Vídeo IA',
+        'Music': 'Música',
+        'Websites': 'Sites',
+        'Small apps': 'Pequenos aplicativos',
+        'AI visuals': 'Visuais IA',
+        'Photo editing, refix, edit, remix and restoration': 'Edição, refix, edição, remix e restauração de fotos',
+        'Livestreams': 'Transmissões ao vivo',
+        'Social content': 'Conteúdo social',
+        'What I build for you': 'O que construo para você',
+        'Pick what you need. All prices are negotiable. Pay in naira or in dollars, whichever is easier for you.': 'Escolha o que você precisa. Todos os preços são negociáveis. Pague em naira ou em dólares, o que for mais fácil.',
+        'One free sample before you pay.': 'Uma amostra grátis antes de pagar.',
+        '50% deposit starts the work. The rest when you approve it.': 'Um depósito de 50% inicia o trabalho. O restante quando você aprovar.',
+        'Short ads, lyric videos and visual videos for artists and brands.': 'Anúncios curtos, vídeos com letra e vídeos visuais para artistas e marcas.',
+        'Fast, clean pages that load well on a phone and say what you sell.': 'Páginas rápidas e limpas que carregam bem no celular e dizem o que você vende.',
+        'Tools built and put online, like ChopScan AI. Working, not a demo.': 'Ferramentas construídas e colocadas online, como ChopScan AI. Funcionam, não são uma demo.',
+        'Beats, vocals, mixing and release help.': 'Beats, vocais, mixagem e ajuda para o lançamento.',
+        'Album art, posters and brand images made with AI, then cleaned by hand.': 'Capas, pôsteres e imagens de marca feitas com IA, depois limpas à mão.',
+        'I edit, refix, remix and restore: old, torn and faded photos brought back, colours fixed, backgrounds changed, faces made clean.': 'Edito, refixo, remix e restauro: fotos antigas, rasgadas e desbotadas devolvidas limpas, cores corrigidas, fundos trocados, rostos limpos.',
+        'Live event sketching': 'Croquis ao vivo no evento',
+        'I draw your guests live at the event. Framed art from the day itself.': 'Desenho seus convidados ao vivo durante o evento. Arte emoldurada do próprio dia.',
+        'Livestream': 'Transmissão ao vivo',
+        'Two cameras, clean sound and a private link for guests abroad.': 'Duas câmeras, som limpo e link privado para convidados no exterior.',
+        'Social media management': 'Gestão de redes sociais',
+        'Posts, captions, short videos and replies, kept in your own voice.': 'Publicações, legendas, vídeos curtos e respostas, na sua própria voz.',
+        'AI evaluation': 'Avaliação IA',
+        'Careful human checks on AI output: ratings, labels, reviews and data work for AI teams.': 'Verificações humanas cuidadosas da saída IA: avaliações, etiquetas, resenhas e trabalho de dados para equipes de IA.',
+        'ChopScan AI': 'ChopScan AI',
+        'My food app for restaurants: your menu scanned, dishes online, one link to share.': 'Meu aplicativo de comida para restaurantes: seu cardápio escaneado, pratos online, um link para compartilhar.',
+        'Real things you can open': 'Coisas reais que você pode abrir',
+        'No mock-ups. Tap any card and see it yourself.': 'Sem mock-ups. Toque em um cartão e veja você mesmo.',
+        'App': 'Aplicativo',
+        'A live food scanner. Point your phone at a plate, learn what is in it.': 'Um scanner de comida ao vivo. Aponte seu celular para um prato, descubra o que tem.',
+        'Open the app →': 'Abrir o aplicativo →',
+        'Young Emmeebillz': 'Young Emmeebillz',
+        'Songs written, recorded and mixed in house. Stream the catalogue.': 'Músicas escritas, gravadas e mixadas em casa. Ouça o catálogo.',
+        'Hear the music →': 'Ouvir a música →',
+        'Video': 'Vídeo',
+        'Video and visuals': 'Vídeo e visuais',
+        'Ads, lyric videos and AI scenes for artists and brands.': 'Anúncios, vídeos com letra e cenas IA para artistas e marcas.',
+        'See the reel →': 'Ver o rolo →',
+        'Restoration': 'Restauração',
+        'Photo restoration': 'Restauração de fotos',
+        'Torn and faded family photos, brought back clean and sharp.': 'Fotos de família rasgadas e desbotadas, devolvidas limpas e nítidas.',
+        'Send a photo →': 'Enviar uma foto →',
+        'Editing': 'Edição',
+        'Photo editing': 'Edição de fotos',
+        'Colour, light and clean-up work. Portraits, product shots and brand photos.': 'Trabalho de cor, luz e limpeza. Retratos, fotos de produto e fotos de marca.',
+        'Three steps. That is all': 'Três passos. É isso',
+        'You send a message': 'Você envia uma mensagem',
+        'Tell me what you need on WhatsApp. A voice note is fine.': 'Diga o que você precisa no WhatsApp. Um áudio está bom.',
+        'I send a price and a plan': 'Envio um preço e um plano',
+        'One message with the price, the time and what you get. No hidden fees.': 'Uma mensagem com o preço, o tempo e o que você recebe. Sem taxas ocultas.',
+        'I build it and hand it over': 'Construo e entrego',
+        'You see work in progress. When it is done, you get every file and link.': 'Você vê o trabalho em andamento. Quando termina, recebe todos os arquivos e links.',
+        'One studio. Many skills.': 'Um estúdio. Muitas habilidades.',
+        'I am Emmanuel Maduawuchi, known as Young Emmeebillz. I run Emmeeverse, a creative studio in Lagos.': 'Sou Emmanuel Maduawuchi, conhecido como Young Emmeebillz. Dirijo a Emmeeverse, um estúdio criativo em Lagos.',
+        'I write and produce music, build web apps, design pages and make AI visuals. I built ChopScan AI and many smaller tools. I can build yours too.': 'Escrevo e produzo música, crio aplicativos web, desenho páginas e faço visuais IA. Construí o ChopScan AI e muitas ferramentas menores. Também posso construir o seu.',
+        'You talk to me, not to a team. That keeps the price fair and the work fast.': 'Você fala comigo, não com uma equipe. Isso mantém o preço justo e o trabalho rápido.',
+        'YouTube': 'YouTube',
+        'Instagram': 'Instagram',
+        'TikTok': 'TikTok',
+        'Selar store': 'Loja Selar',
+        'Portfolio': 'Portfólio',
+        'Have a project in mind?': 'Tem um projeto em mente?',
+        'Send a message now. I will reply with a price and a plan the same day.': 'Envie uma mensagem agora. Responderei com um preço e um plano no mesmo dia.',
+        'Chat on WhatsApp': 'Conversar no WhatsApp',
+        'Send an email': 'Enviar um e-mail',
+        'Creative services, digital guides and original music. Lagos, Nigeria.': 'Serviços criativos, guias digitais e música original. Lagos, Nigeria.',
+        '+234 807 497 2397': '+234 807 497 2397',
+        'youngemmeebillz@gmail.com': 'youngemmeebillz@gmail.com'
+      }
+    };
+
+    function isSkipped(node) {
+      var el = node.parentElement;
+      while (el) {
+        if (el.classList && el.classList.contains('switchers')) return true;
+        if (el.hasAttribute && el.hasAttribute('data-price')) return true;
+        var tag = el.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE') return true;
+        el = el.parentElement;
+      }
+      return false;
+    }
+
+    function storeOriginals() {
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      var n;
+      while ((n = walker.nextNode())) {
+        if (isSkipped(n)) continue;
+        if (n._orig == null) n._orig = n.nodeValue;
+      }
+    }
+
+    function applyLanguage(lang) {
+      var dict = (TRANSLATIONS[lang]) || {};
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      var n;
+      while ((n = walker.nextNode())) {
+        if (isSkipped(n)) continue;
+        if (n._orig == null) n._orig = n.nodeValue;
+        var orig = n._orig;
+        var key = String(orig).trim();
+        if (Object.prototype.hasOwnProperty.call(dict, key)) {
+          n.nodeValue = String(orig).replace(key, dict[key]);
+        } else {
+          n.nodeValue = orig;
+        }
+      }
+      document.documentElement.lang = lang;
+    }
+
+    var currencySelect = document.getElementById('currencySwitch');
+    var langSelect = document.getElementById('langSwitch');
+
+    function getSavedCurrency() {
+      var v = localStorage.getItem('emmeeverse_currency');
+      return (v === 'NGN' || v === 'USD' || v === 'GBP' || v === 'EUR' || v === 'both') ? v : 'both';
+    }
+    function getSavedLang() {
+      var v = localStorage.getItem('emmeeverse_lang');
+      return (v === 'fr' || v === 'es' || v === 'pt') ? v : 'en';
+    }
+
+    storeOriginals();
+    var initialCurrency = getSavedCurrency();
+    var initialLang = getSavedLang();
+    if (currencySelect) currencySelect.value = initialCurrency;
+    if (langSelect) langSelect.value = initialLang;
+    applyLanguage(initialLang);
+    renderPrices(initialCurrency, initialLang);
+
+    if (currencySelect) {
+      currencySelect.addEventListener('change', function () {
+        var c = currencySelect.value;
+        localStorage.setItem('emmeeverse_currency', c);
+        renderPrices(c, langSelect ? langSelect.value : 'en');
+      });
+    }
+    if (langSelect) {
+      langSelect.addEventListener('change', function () {
+        var l = langSelect.value;
+        localStorage.setItem('emmeeverse_lang', l);
+        applyLanguage(l);
+        renderPrices(currencySelect ? currencySelect.value : 'both', l);
+      });
+    }
+  })();
 </script>
 </body>
 </html>
